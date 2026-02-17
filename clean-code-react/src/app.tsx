@@ -6,9 +6,13 @@ import { Header } from "./components/header";
 export function App() {
   const [todos, setTodos] = useState<string[]>([]);
 
+  function handleCreateNewTodo() {
+    //
+  }
+
   return (
     <div>
-      <Header onCreateNewTodo={() => {}} />
+      <Header onCreateNewTodo={handleCreateNewTodo} />
 
       <main>
         <h2>Advantages</h2>
