@@ -13,6 +13,8 @@ export function App() {
     //
   }
 
+  const isTodoListEmpty = todos.length === 0;
+
   return (
     <div>
       <Header onCreateNewTodo={handleCreateNewTodo} />
@@ -57,6 +59,8 @@ export function App() {
             <li key={todo}>{todo}</li>
           ))}
         </ul>
+
+        {isTodoListEmpty && <p>Nenhum todo cadastrada</p>}
       </main>
 
       <Footer />
