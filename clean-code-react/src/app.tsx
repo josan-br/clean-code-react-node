@@ -3,6 +3,9 @@ import { useState } from "react";
 import { Footer } from "./components/footer";
 import { Header } from "./components/header";
 
+import * as Input from "./components/input/compositable";
+import { Input as CustomizableInput } from "./components/input/customizable";
+
 export function App() {
   const [todos, setTodos] = useState<string[]>([]);
 
@@ -13,6 +16,26 @@ export function App() {
   return (
     <div>
       <Header onCreateNewTodo={handleCreateNewTodo} />
+
+      {/* Customization */}
+      <CustomizableInput
+        label="Nome"
+        errorMessage="Digite seu nome corretamente!"
+        icon={<i />}
+      />
+
+      {/* Composition */}
+      <Input.Root>
+        <Input.Label htmlFor="name">Nome</Input.Label>
+
+        <Input.Field id="name" />
+
+        <Input.Icon>
+          <i />
+        </Input.Icon>
+
+        <Input.ErrorMessage message="Digite seu nome corretamente!" />
+      </Input.Root>
 
       <main>
         <h2>Advantages</h2>
