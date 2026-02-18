@@ -1,4 +1,5 @@
 import { Order } from "../domain/purchases/order";
+import { OrdersRepository } from "../repositories/orders-repository";
 
 interface SubmitOrderRequest {
   customerDocument: string;
@@ -6,9 +7,11 @@ interface SubmitOrderRequest {
 }
 
 export class SubmitOrder {
+  constructor(private orderRepository: OrdersRepository) {}
+
   async execute({ customerDocument, total }: SubmitOrderRequest) {
     const order = new Order(total, customerDocument);
 
-    // Persistir no banco de dados
+    await this.orderRepository.create(order);
   }
 }
